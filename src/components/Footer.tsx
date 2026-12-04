@@ -151,7 +151,12 @@ export default function Footer() {
         <div className="border-t border-[#D4A017]/20 mt-6 pt-6">
           <div className="flex flex-wrap justify-center items-center gap-6 text-sm">
             <span className="text-[#8A9BB0]">Follow Us:</span>
-            <a href="#" className="text-[#8A9BB0] hover:text-[#D4A017] transition">
+            <a
+              href="https://www.facebook.com/profile.php?id=61596776258299"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#8A9BB0] hover:text-[#D4A017] transition"
+            >
               Facebook
             </a>
             <a href="#" className="text-[#8A9BB0] hover:text-[#D4A017] transition">
