@@ -6,5 +6,16 @@ import { team } from './team';
 import { settings } from './settings';
 import { termSettings } from './termSettings';
 import { registration } from './registration';
+import { coreFocus } from './coreFocus';
 
-export const schemaTypes = [event, announcement, gallery, testimonial, team, settings, termSettings, registration];
+export const schemaTypes = [
+  event,
+  announcement,
+  gallery,
+  testimonial,
+  team,
+  settings,
+  termSettings,
+  registration,
+  coreFocus,
+];
