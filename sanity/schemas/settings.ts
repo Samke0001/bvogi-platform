@@ -10,20 +10,14 @@ export const settings = defineType({
       title: 'Site Logo',
       type: 'image',
       options: { hotspot: true },
-      fields: [
-        { name: 'alt', title: 'Alt Text', type: 'string' },
-      ],
-      description: 'Upload BVOGI logo (PNG with transparent background recommended)',
+      fields: [{ name: 'alt', title: 'Alt Text', type: 'string' }],
     }),
     defineField({
       name: 'heroBackground',
       title: 'Hero Background Image',
       type: 'image',
       options: { hotspot: true },
-      fields: [
-        { name: 'alt', title: 'Alt Text', type: 'string' },
-      ],
-      description: 'Upload background image for the hero section',
+      fields: [{ name: 'alt', title: 'Alt Text', type: 'string' }],
     }),
     defineField({
       name: 'heroOverlayOpacity',
@@ -31,7 +25,6 @@ export const settings = defineType({
       type: 'number',
       initialValue: 0.5,
       validation: (Rule) => Rule.min(0).max(1),
-      description: 'Dark overlay opacity (0 = transparent, 1 = black)',
     }),
     defineField({
       name: 'siteTitle',
@@ -43,19 +36,37 @@ export const settings = defineType({
       name: 'tagline',
       title: 'Tagline',
       type: 'string',
-      initialValue: 'Positioned for Global Impact',
+      initialValue: 'A Trumpet in Zion | Joel 2:1',
     }),
     defineField({
       name: 'scripture',
       title: 'Featured Scripture',
       type: 'string',
-      initialValue: 'Joel 2:1 - "Blow the Trumpet in Zion"',
+      initialValue: 'Joel 2:1 — "Blow the Trumpet in Zion"',
+    }),
+    defineField({
+      name: 'vision',
+      title: 'Vision',
+      type: 'string',
+      initialValue: 'To be Positioned for Global Impact.',
+    }),
+    defineField({
+      name: 'mission',
+      title: 'Mission',
+      type: 'text',
+      rows: 4,
+      initialValue:
+        'To contribute towards social & economic development for marginalized communities by promoting good governance, holistic education & peace through advocacy, research and policy development.',
+    }),
+    defineField({
+      name: 'legalLine',
+      title: 'Legal / Registration Line',
+      type: 'string',
+      initialValue:
+        'BVOGI is an NGO registered under the Public Benefit Organizations Regulatory Authority (PBORA) in Kenya.',
     }),
   ],
   preview: {
-    select: {
-      title: 'siteTitle',
-      media: 'logo',
-    },
+    select: { title: 'siteTitle', media: 'logo' },
   },
 });
