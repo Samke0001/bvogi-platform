@@ -2,8 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Heart, Globe, Menu, X } from 'lucide-react';
-import Image from 'next/image';
+import { Heart, Globe } from 'lucide-react';
 import { client } from '../sanity/lib/client';
 import { urlFor } from '../sanity/lib/image';
 import Navbar from '../components/Navbar';
@@ -261,6 +260,21 @@ export default function Home() {
               >
                 Register as Member
               </button>
+            </div>
+
+            <div className="mt-6 flex flex-wrap justify-center items-center gap-6 text-[#8A9BB0] text-sm">
+              <span className="text-[#D4A017] font-semibold">Follow Us:</span>
+              <a
+                href="https://www.facebook.com/profile.php?id=61596776258299"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#D4A017] transition"
+              >
+                Facebook
+              </a>
+              <span className="text-[#8A9BB0]/60">Instagram — coming soon</span>
+              <span className="text-[#8A9BB0]/60">X — coming soon</span>
+              <span className="text-[#8A9BB0]/60">Online Portal — coming soon</span>
             </div>
           </div>
         </section>
