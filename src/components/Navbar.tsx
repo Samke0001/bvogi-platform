@@ -5,6 +5,7 @@ import { Menu, X } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 
 interface NavbarProps {
   logoUrl?: string | null;
@@ -12,23 +13,39 @@ interface NavbarProps {
 }
 
 const navLinks = [
-  { name: 'Home', href: '/' },
-  { name: 'About', href: '/about' },
-  { name: 'Programs', href: '/programs' },
-  { name: 'Seven Mountains', href: '/seven-mountains' },
-  { name: 'Get Involved', href: '/get-involved' },
-  { name: 'Contact', href: '/contact' },
+  { name: 'Home', anchor: '#home' },
+  { name: 'About', anchor: '#about' },
+  { name: 'Mission & Vision', anchor: '#mission-vision' },
+  { name: 'What We Do', anchor: '#core-focus' },
+  { name: 'Contact', anchor: '#contact' },
 ];
 
 export default function Navbar({ logoUrl, onRegisterClick }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const handleNavClick = (e: React.MouseEvent, anchor: string) => {
+    e.preventDefault();
+    setIsMobileMenuOpen(false);
+
+    if (pathname !== '/') {
+      router.push(`/${anchor}`);
+      return;
+    }
+
+    const el = document.querySelector(anchor);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
     <nav
@@ -72,13 +89,14 @@ export default function Navbar({ logoUrl, onRegisterClick }: NavbarProps) {
 
           <div className="hidden md:flex space-x-8">
             {navLinks.map((link) => (
-              <Link
+              <a
                 key={link.name}
-                href={link.href}
+                href={link.anchor}
+                onClick={(e) => handleNavClick(e, link.anchor)}
                 className="text-gray-700 hover:text-[#D4A017] font-medium transition"
               >
                 {link.name}
-              </Link>
+              </a>
             ))}
           </div>
 
@@ -107,14 +125,14 @@ export default function Navbar({ logoUrl, onRegisterClick }: NavbarProps) {
             className="md:hidden mt-4 pb-4"
           >
             {navLinks.map((link) => (
-              <Link
+              <a
                 key={link.name}
-                href={link.href}
+                href={link.anchor}
+                onClick={(e) => handleNavClick(e, link.anchor)}
                 className="block py-2 text-gray-700 hover:text-[#D4A017] font-medium transition"
-                onClick={() => setIsMobileMenuOpen(false)}
               >
                 {link.name}
-              </Link>
+              </a>
             ))}
             <button
               onClick={() => {

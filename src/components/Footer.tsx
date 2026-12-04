@@ -1,8 +1,8 @@
 'use client';
 
+import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { client } from '../sanity/lib/client';
 import { urlFor } from '../sanity/lib/image';
 
@@ -18,6 +18,29 @@ export default function Footer() {
   const [tagline, setTagline] = useState<string>('A Trumpet in Zion | Joel 2:1');
   const [legalLine, setLegalLine] = useState<string>('');
   const [contactEmail, setContactEmail] = useState<string>('info@bvogi.org');
+
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const goHomeTop = () => {
+    if (pathname === '/') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      router.push('/');
+    }
+  };
+
+  const handleAnchorClick = (e: React.MouseEvent, anchor: string) => {
+    e.preventDefault();
+    if (pathname !== '/') {
+      router.push(`/${anchor}`);
+      return;
+    }
+    const el = document.querySelector(anchor);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   useEffect(() => {
     async function fetchData() {
@@ -53,7 +76,11 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex items-center space-x-4">
             {logoUrl ? (
-              <Link href="/" className="cursor-pointer hover:opacity-80 transition">
+              <button
+                onClick={goHomeTop}
+                className="cursor-pointer hover:opacity-80 transition"
+                aria-label="Back to top"
+              >
                 <Image
                   src={logoUrl}
                   alt="BVOGI Logo"
@@ -62,24 +89,60 @@ export default function Footer() {
                   className="h-10 w-auto object-contain"
                   unoptimized
                 />
-              </Link>
+              </button>
             ) : (
-              <Link href="/" className="text-2xl font-bold hover:opacity-80 transition">
+              <button
+                onClick={goHomeTop}
+                className="text-2xl font-bold hover:opacity-80 transition"
+                aria-label="Back to top"
+              >
                 <span className="text-white">BV</span>
                 <span className="text-[#D4A017]">OGI</span>
-              </Link>
+              </button>
             )}
-            <p className="text-[#8A9BB0] text-sm">Believer's Voice for Global Impact</p>
+            <p className="text-[#8A9BB0] text-sm">Believer&apos;s Voice for Global Impact</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-6 text-sm">
-            <Link href="/" className="text-[#8A9BB0] hover:text-[#D4A017] transition">Home</Link>
-            <Link href="/about" className="text-[#8A9BB0] hover:text-[#D4A017] transition">About</Link>
-            <Link href="/programs" className="text-[#8A9BB0] hover:text-[#D4A017] transition">Programs</Link>
-            <Link href="/seven-mountains" className="text-[#8A9BB0] hover:text-[#D4A017] transition">Seven Mountains</Link>
-            <Link href="/get-involved" className="text-[#8A9BB0] hover:text-[#D4A017] transition">Get Involved</Link>
-            <Link href="/contact" className="text-[#8A9BB0] hover:text-[#D4A017] transition">Contact</Link>
-            <a href={`mailto:${contactEmail}`} className="text-[#8A9BB0] hover:text-[#D4A017] transition">
+            <a
+              href="#home"
+              onClick={(e) => handleAnchorClick(e, '#home')}
+              className="text-[#8A9BB0] hover:text-[#D4A017] transition"
+            >
+              Home
+            </a>
+            <a
+              href="#about"
+              onClick={(e) => handleAnchorClick(e, '#about')}
+              className="text-[#8A9BB0] hover:text-[#D4A017] transition"
+            >
+              About
+            </a>
+            <a
+              href="#mission-vision"
+              onClick={(e) => handleAnchorClick(e, '#mission-vision')}
+              className="text-[#8A9BB0] hover:text-[#D4A017] transition"
+            >
+              Mission &amp; Vision
+            </a>
+            <a
+              href="#core-focus"
+              onClick={(e) => handleAnchorClick(e, '#core-focus')}
+              className="text-[#8A9BB0] hover:text-[#D4A017] transition"
+            >
+              What We Do
+            </a>
+            <a
+              href="#contact"
+              onClick={(e) => handleAnchorClick(e, '#contact')}
+              className="text-[#8A9BB0] hover:text-[#D4A017] transition"
+            >
+              Contact
+            </a>
+            <a
+              href={`mailto:${contactEmail}`}
+              className="text-[#8A9BB0] hover:text-[#D4A017] transition"
+            >
               {contactEmail}
             </a>
           </div>
@@ -88,9 +151,15 @@ export default function Footer() {
         <div className="border-t border-[#D4A017]/20 mt-6 pt-6">
           <div className="flex flex-wrap justify-center items-center gap-6 text-sm">
             <span className="text-[#8A9BB0]">Follow Us:</span>
-            <a href="#" className="text-[#8A9BB0] hover:text-[#D4A017] transition">Facebook</a>
-            <a href="#" className="text-[#8A9BB0] hover:text-[#D4A017] transition">Instagram</a>
-            <a href="#" className="text-[#8A9BB0] hover:text-[#D4A017] transition">X</a>
+            <a href="#" className="text-[#8A9BB0] hover:text-[#D4A017] transition">
+              Facebook
+            </a>
+            <a href="#" className="text-[#8A9BB0] hover:text-[#D4A017] transition">
+              Instagram
+            </a>
+            <a href="#" className="text-[#8A9BB0] hover:text-[#D4A017] transition">
+              X
+            </a>
             <a
               href="https://www.youtube.com/@BVOGI"
               target="_blank"
@@ -106,10 +175,14 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-[#D4A017]/20 mt-6 pt-6 text-center text-[#8A9BB0] text-sm">
-          <Link href="/" className="hover:opacity-80 transition">
+          <button
+            onClick={goHomeTop}
+            className="hover:opacity-80 transition"
+            aria-label="Back to top"
+          >
             <span className="text-white">BV</span>
             <span className="text-[#D4A017]">OGI</span>
-          </Link>
+          </button>
           <span> · {tagline}</span>
 
           {legalLine && (
